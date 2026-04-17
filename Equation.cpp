@@ -9,13 +9,23 @@ Equation::Equation()
     a = 0;
     b = 0;
     eps = 0.001;
+    maxIterations = 1000;
 }
 
-void Equation::setData(double& left, double& right, double& e)
+void Equation::setInterval(double& left, double& right)
 {
     a = left;
     b = right;
+}
+
+void Equation::setEps(double& e)
+{
     eps = e;
+}
+
+void Equation::setMaxIterations(int m)
+{
+    maxIterations = m;
 }
 
 double Equation::f(double x)
@@ -40,8 +50,9 @@ double Equation::dichotomy()
     double left = a;
     double right = b;
     double c;
+    int iter = 0;
 
-    while ((right - left) > eps)
+    while ((right - left) > eps && iter < maxIterations)
     {
         c = (left + right) / 2;
 
@@ -49,27 +60,37 @@ double Equation::dichotomy()
             right = c;
         else
             left = c;
+
+        iter++;
     }
+
+    if (iter == maxIterations)
+        cout << "Досягнуто максимум ітерацій (дихотомія)\n";
 
     return (left + right) / 2;
 }
 
 double Equation::newton()
 {
-    double x = (a + b) / 2;
+    double x = 1;
+    int iter = 0;
 
-    while (fabs(f(x)) > eps)
+    while (fabs(f(x)) > eps && iter < maxIterations)
     {
         double df = derivative(x);
 
         if (df == 0)
         {
-            cout << "Похідна дорівнює нулю\n";
+            cout << "Похідна = 0\n";
             return NAN;
         }
 
         x = x - f(x) / df;
+        iter++;
     }
+
+    if (iter == maxIterations)
+        cout << "Досягнуто максимум ітерацій (Ньютон)\n";
 
     return x;
 }
@@ -77,14 +98,20 @@ double Equation::newton()
 void Equation::solve()
 {
     double left, right, e;
+    int m;
 
     cout << "Введіть a b: ";
     cin >> left >> right;
 
-    cout << "Введіть точність eps: ";
+    cout << "Введіть eps: ";
     cin >> e;
 
-    setData(left, right, e);
+    cout << "Введіть максимальну кількість ітерацій: ";
+    cin >> m;
+
+    setInterval(left, right);
+    setEps(e);
+    setMaxIterations(m);
 
     cout << "\nМетод дихотомії: "
          << dichotomy() << endl;

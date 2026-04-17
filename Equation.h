@@ -7,14 +7,17 @@ private:
     double a;
     double b;
     double eps;
-
-    double f(double x);
-    double derivative(double x);
+    int maxIterations;   
 
 public:
     Equation();
 
-    void setData(double& left, double& right, double& e);
+    void setInterval(double& left, double& right);
+    void setEps(double& e);
+    void setMaxIterations(int n);
+
+    double f(double x);
+    double derivative(double x);
 
     double dichotomy();
     double newton();
